@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercícios Extras - Lógica de Programação</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .exercicio {
+        background: white;
+        margin: 20px 0;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .resultado {
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 4px;
+        min-height: 30px;
+      }
+      .sucesso {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+      }
+      .erro {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+      }
+      .info {
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+        color: #0c5460;
+      }
+      button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      button:hover {
+        background-color: #218838;
+      }
+      .voltar {
+        background-color: #6c757d;
+      }
+      .voltar:hover {
+        background-color: #545b62;
+      }
+      .lista-visual {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 10px 0;
+      }
+      .item-lista {
+        padding: 8px 12px;
+        background-color: #e9ecef;
+        border-radius: 4px;
+        border: 2px solid #dee2e6;
+      }
+      .item-par {
+        background-color: #d1ecf1;
+        border-color: #bee5eb;
+      }
+      .item-impar {
+        background-color: #fff3cd;
+        border-color: #ffeaa7;
+      }
+      .item-primo {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+      }
+      .nivel {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-left: 10px;
+      }
+      .facil {
+        background-color: #d4edda;
+        color: #155724;
+      }
+      .medio {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+      .dificil {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎯 Exercícios Extras - Lógica de Programação</h1>
+    <p>Pratique mais com estes exercícios adicionais!</p>
+
+    <button class="voltar" onclick="window.location.href='index.html'">
+      ← Voltar para Atividades Principais
+    </button>
+
+    <!-- Exercício 1: Números Pares e Ímpares -->
+    <div class="exercicio">
+      <h2>
+        🔢 Exercício 1: Números Pares e Ímpares
+        <span class="nivel facil">FÁCIL</span>
+      </h2>
+      <p>
+        <strong>Objetivo:</strong> Criar uma lista visual separando números
+        pares e ímpares.
+      </p>
+
+      <label>Número inicial: </label>
+      <input type="number" id="numeroInicial" value="1" min="1" />
+      <label>Número final: </label>
+      <input type="number" id="numeroFinal" value="20" min="1" />
+      <button onclick="exercicio1()">Gerar Lista</button>
+
+      <div id="resultado-ex1" class="resultado"></div>
+
+      <details>
+        <summary>💡 Dica da Lógica</summary>
+        <pre>
+function gerarParesImpares(inicio, fim) {
+    limparResultado('resultado-ex1');
+    
+    for (let i = inicio; i <= fim; i++) {
+        if (i % 2 === 0) {
+            // Número par
+            adicionarItemListaCustom('resultado-ex1', i + ' (PAR)', 'item-par');
+        } else {
+            // Número ímpar
+            adicionarItemListaCustom('resultado-ex1', i + ' (ÍMPAR)', 'item-impar');
+        }
+    }
+}
+</pre
+        >
+      </details>
+    </div>
+
+    <!-- Exercício 2: Contador de Vogais -->
+    <div class="exercicio">
+      <h2>
+        🔤 Exercício 2: Contador de Vogais
+        <span class="nivel facil">FÁCIL</span>
+      </h2>
+      <p>
+        <strong>Objetivo:</strong> Contar quantas vogais existem em uma palavra
+        ou frase.
+      </p>
+
+      <label>Digite uma palavra ou frase: </label>
+      <input
+        type="text"
+        id="textoVogais"
+        value="Programação"
+        placeholder="Digite aqui..."
+      />
+      <button onclick="exercicio2()">Contar Vogais</button>
+
+      <div id="resultado-ex2" class="resultado"></div>
+
+      <details>
+        <summary>💡 Dica da Lógica</summary>
+        <pre>
+function contarVogais(texto) {
+    let vogais = ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'];
+    let contador = 0;
+    let vogaisEncontradas = [];
+    
+    for (let i = 0; i < texto.length; i++) {
+        let letra = texto[i];
+        
+        for (let j = 0; j < vogais.length; j++) {
+            if (letra === vogais[j]) {
+                contador++;
+                vogaisEncontradas.push(letra);
+                break;
+            }
+        }
+    }
+    
+    mostrarSucesso('resultado-ex2', 
+        `Texto: "${texto}"<br>
+         Vogais encontradas: ${vogaisEncontradas.join(', ')}<br>
+         Total de vogais: ${contador}`);
+}
+</pre>
+      </details>
+    </div>
+
+    <!-- Exercício 3: Números Primos -->
+    <div class="exercicio">
+      <h2>
+        🔍 Exercício 3: Números Primos <span class="nivel medio">MÉDIO</span>
+      </h2>
+      <p>
+        <strong>Objetivo:</strong> Encontrar todos os números primos em um
+        intervalo.
+      </p>
+
+      <label>De: </label>
+      <input type="number" id="primoInicio" value="1" min="1" />
+      <label>Até: </label>
+      <input type="number" id="primoFim" value="30" min="1" />
+      <button onclick="exercicio3()">Encontrar Primos</button>
+
+      <div id="resultado-ex3" class="resultado"></div>
+
+      <details>
+        <summary>💡 Dica da Lógica</summary>
+        <pre>
+function ehPrimo(numero) {
+    if (numero < 2) return false;
+    
+    for (let i = 2; i < numero; i++) {
+        if (numero % i === 0) {
+            return false; // Tem divisor, não é primo
+        }
+    }
+    return true; // É primo
+}
+
+function encontrarPrimos(inicio, fim) {
+    limparResultado('resultado-ex3');
+    let primos = [];
+    
+    for (let i = inicio; i <= fim; i++) {
+        if (ehPrimo(i)) {
+            primos.push(i);
+            adicionarItemListaCustom('resultado-ex3', i + ' (PRIMO)', 'item-primo');
+        }
+    }
+    
+    if (primos.length === 0) {
+        mostrarInfo('resultado-ex3', 'Nenhum número primo encontrado neste intervalo.');
+    }
+}
+</pre
+        >
+      </details>
+    </div>
+
+    <!-- Exercício 4: Calculadora de Média -->
+    <div class="exercicio">
+      <h2>
+        📊 Exercício 4: Calculadora de Média
+        <span class="nivel medio">MÉDIO</span>
+      </h2>
+      <p>
+        <strong>Objetivo:</strong> Calcular média, maior e menor valor de uma
+        lista de números.
+      </p>
+
+      <label>Digite números separados por vírgula: </label>
+      <input
+        type="text"
+        id="numeros"
+        value="10, 8.5, 9, 7.5, 8"
+        placeholder="Ex: 10, 8.5, 9, 7.5"
+      />
+      <button onclick="exercicio4()">Calcular Estatísticas</button>
+
+      <div id="resultado-ex4" class="resultado"></div>
+
+      <details>
+        <summary>💡 Dica da Lógica</summary>
+        <pre>
+function calcularEstatisticas(numerosTexto) {
+    // Converter texto em array de números
+    let numeros = numerosTexto.split(',').map(num => parseFloat(num.trim()));
+    
+    // Verificar se todos são números válidos
+    for (let i = 0; i < numeros.length; i++) {
+        if (isNaN(numeros[i])) {
+            mostrarErro('resultado-ex4', 'Por favor, digite apenas números válidos!');
+            return;
+        }
+    }
+    
+    // Calcular soma
+    let soma = 0;
+    for (let i = 0; i < numeros.length; i++) {
+        soma += numeros[i];
+    }
+    
+    // Calcular média
+    let media = soma / numeros.length;
+    
+    // Encontrar maior e menor
+    let maior = numeros[0];
+    let menor = numeros[0];
+    
+    for (let i = 1; i < numeros.length; i++) {
+        if (numeros[i] > maior) maior = numeros[i];
+        if (numeros[i] < menor) menor = numeros[i];
+    }
+    
+    mostrarSucesso('resultado-ex4', 
+        `Números: [${numeros.join(', ')}]<br>
+         Quantidade: ${numeros.length}<br>
+         Soma: ${soma}<br>
+         Média: ${media.toFixed(2)}<br>
+         Maior: ${maior}<br>
+         Menor: ${menor}`);
+}
+</pre>
+      </details>
+    </div>
+
+    <!-- Exercício 5: Jogo da Senha -->
+    <div class="exercicio">
+      <h2>
+        🔐 Exercício 5: Validador de Senha
+        <span class="nivel dificil">DIFÍCIL</span>
+      </h2>
+      <p>
+        <strong>Objetivo:</strong> Criar um validador que verifica se uma senha
+        atende aos critérios de segurança.
+      </p>
+
+      <label>Digite uma senha: </label>
+      <input type="password" id="senha" placeholder="Digite sua senha" />
+      <button onclick="exercicio5()">Validar Senha</button>
+
+      <div id="resultado-ex5" class="resultado"></div>
+
+      <details>
+        <summary>💡 Dica da Lógica</summary>
+        <pre>
+function validarSenha(senha) {
+    let criterios = {
+        tamanho: senha.length >= 8,
+        maiuscula: false,
+        minuscula: false,
+        numero: false,
+        especial: false
+    };
+    
+    // Verificar cada caractere
+    for (let i = 0; i < senha.length; i++) {
+        let char = senha[i];
+        
+        if (char >= 'A' && char <= 'Z') {
+            criterios.maiuscula = true;
+        } else if (char >= 'a' && char <= 'z') {
+            criterios.minuscula = true;
+        } else if (char >= '0' && char <= '9') {
+            criterios.numero = true;
+        } else if ('!@#$%^&*()_+-=[]{}|;:,.<>?'.includes(char)) {
+            criterios.especial = true;
+        }
+    }
+    
+    // Contar critérios atendidos
+    let atendidos = 0;
+    let mensagens = [];
+    
+    if (criterios.tamanho) {
+        atendidos++;
+        mensagens.push('✅ Pelo menos 8 caracteres');
+    } else {
+        mensagens.push('❌ Precisa ter pelo menos 8 caracteres');
+    }
+    
+    // ... continuar para outros critérios
+    
+    let forca = atendidos === 5 ? 'FORTE' : atendidos >= 3 ? 'MÉDIA' : 'FRACA';
+    
+    mostrarInfo('resultado-ex5', 
+        `Força da senha: ${forca}<br>
+         Critérios (${atendidos}/5):<br>
+         ${mensagens.join('<br>')}`);
+}
+</pre>
+      </details>
+    </div>
+
+    <script>
+      // Reutilizar funções utilitárias do arquivo principal
+      function mostrarSucesso(elementoId, mensagem) {
+        const elemento = document.getElementById(elementoId);
+        elemento.className = 'resultado sucesso';
+        elemento.innerHTML = mensagem;
+      }
+
+      function mostrarErro(elementoId, mensagem) {
+        const elemento = document.getElementById(elementoId);
+        elemento.className = 'resultado erro';
+        elemento.innerHTML = mensagem;
+      }
+
+      function mostrarInfo(elementoId, mensagem) {
+        const elemento = document.getElementById(elementoId);
+        elemento.className = 'resultado info';
+        elemento.innerHTML = mensagem;
+      }
+
+      function limparResultado(elementoId) {
+        const elemento = document.getElementById(elementoId);
+        elemento.innerHTML = '';
+        elemento.className = 'resultado';
+      }
+
+      function adicionarItemListaCustom(
+        elementoId,
+        texto,
+        classe = 'item-lista'
+      ) {
+        const elemento = document.getElementById(elementoId);
+
+        let lista = elemento.querySelector('.lista-visual');
+        if (!lista) {
+          lista = document.createElement('div');
+          lista.className = 'lista-visual';
+          elemento.appendChild(lista);
+        }
+
+        const item = document.createElement('div');
+        item.className = `item-lista ${classe}`;
+        item.textContent = texto;
+        lista.appendChild(item);
+      }
+
+      // Exercício 1: Números Pares e Ímpares
+      function gerarParesImpares(inicio, fim) {
+        limparResultado('resultado-ex1');
+
+        for (let i = inicio; i <= fim; i++) {
+          if (i % 2 === 0) {
+            adicionarItemListaCustom('resultado-ex1', i + ' (PAR)', 'item-par');
+          } else {
+            adicionarItemListaCustom(
+              'resultado-ex1',
+              i + ' (ÍMPAR)',
+              'item-impar'
+            );
+          }
+        }
+      }
+
+      function exercicio1() {
+        const inicio = parseInt(document.getElementById('numeroInicial').value);
+        const fim = parseInt(document.getElementById('numeroFinal').value);
+
+        if (isNaN(inicio) || isNaN(fim) || inicio > fim) {
+          mostrarErro(
+            'resultado-ex1',
+            'Digite números válidos! O número inicial deve ser menor que o final.'
+          );
+          return;
+        }
+
+        if (fim - inicio > 50) {
+          mostrarErro(
+            'resultado-ex1',
+            'Intervalo muito grande! Use no máximo 50 números.'
+          );
+          return;
+        }
+
+        gerarParesImpares(inicio, fim);
+      }
+
+      // Exercício 2: Contador de Vogais
+      function contarVogais(texto) {
+        let vogais = ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'];
+        let contador = 0;
+        let vogaisEncontradas = [];
+
+        for (let i = 0; i < texto.length; i++) {
+          let letra = texto[i];
+
+          for (let j = 0; j < vogais.length; j++) {
+            if (letra === vogais[j]) {
+              contador++;
+              vogaisEncontradas.push(letra);
+              break;
+            }
+          }
+        }
+
+        mostrarSucesso(
+          'resultado-ex2',
+          `Texto: "${texto}"<br>
+                 Vogais encontradas: ${vogaisEncontradas.join(', ')}<br>
+                 Total de vogais: ${contador}`
+        );
+      }
+
+      function exercicio2() {
+        const texto = document.getElementById('textoVogais').value.trim();
+
+        if (texto === '') {
+          mostrarErro('resultado-ex2', 'Digite algum texto!');
+          return;
+        }
+
+        contarVogais(texto);
+      }
+
+      // Exercício 3: Números Primos
+      function ehPrimo(numero) {
+        if (numero < 2) return false;
+
+        for (let i = 2; i < numero; i++) {
+          if (numero % i === 0) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function encontrarPrimos(inicio, fim) {
+        limparResultado('resultado-ex3');
+        let primos = [];
+
+        for (let i = inicio; i <= fim; i++) {
+          if (ehPrimo(i)) {
+            primos.push(i);
+            adicionarItemListaCustom(
+              'resultado-ex3',
+              i + ' (PRIMO)',
+              'item-primo'
+            );
+          }
+        }
+
+        if (primos.length === 0) {
+          mostrarInfo(
+            'resultado-ex3',
+            'Nenhum número primo encontrado neste intervalo.'
+          );
+        } else {
+          mostrarInfo(
+            'resultado-ex3',
+            `Encontrados ${primos.length} números primos: ${primos.join(', ')}`
+          );
+        }
+      }
+
+      function exercicio3() {
+        const inicio = parseInt(document.getElementById('primoInicio').value);
+        const fim = parseInt(document.getElementById('primoFim').value);
+
+        if (isNaN(inicio) || isNaN(fim) || inicio > fim || inicio < 1) {
+          mostrarErro(
+            'resultado-ex3',
+            'Digite números válidos! O número inicial deve ser menor que o final e maior que 0.'
+          );
+          return;
+        }
+
+        if (fim - inicio > 100) {
+          mostrarErro(
+            'resultado-ex3',
+            'Intervalo muito grande! Use no máximo 100 números.'
+          );
+          return;
+        }
+
+        encontrarPrimos(inicio, fim);
+      }
+
+      // Exercício 4: Calculadora de Média
+      function calcularEstatisticas(numerosTexto) {
+        let numeros = numerosTexto
+          .split(',')
+          .map(num => parseFloat(num.trim()));
+
+        for (let i = 0; i < numeros.length; i++) {
+          if (isNaN(numeros[i])) {
+            mostrarErro(
+              'resultado-ex4',
+              'Por favor, digite apenas números válidos separados por vírgula!'
+            );
+            return;
+          }
+        }
+
+        let soma = 0;
+        for (let i = 0; i < numeros.length; i++) {
+          soma += numeros[i];
+        }
+
+        let media = soma / numeros.length;
+
+        let maior = numeros[0];
+        let menor = numeros[0];
+
+        for (let i = 1; i < numeros.length; i++) {
+          if (numeros[i] > maior) maior = numeros[i];
+          if (numeros[i] < menor) menor = numeros[i];
+        }
+
+        mostrarSucesso(
+          'resultado-ex4',
+          `📊 <strong>Estatísticas dos Números</strong><br>
+                 Números: [${numeros.join(', ')}]<br>
+                 Quantidade: ${numeros.length}<br>
+                 Soma: ${soma}<br>
+                 Média: ${media.toFixed(2)}<br>
+                 Maior: ${maior}<br>
+                 Menor: ${menor}`
+        );
+      }
+
+      function exercicio4() {
+        const numerosTexto = document.getElementById('numeros').value.trim();
+
+        if (numerosTexto === '') {
+          mostrarErro('resultado-ex4', 'Digite alguns números!');
+          return;
+        }
+
+        calcularEstatisticas(numerosTexto);
+      }
+
+      // Exercício 5: Validador de Senha
+      function validarSenha(senha) {
+        let criterios = {
+          tamanho: senha.length >= 8,
+          maiuscula: false,
+          minuscula: false,
+          numero: false,
+          especial: false,
+        };
+
+        for (let i = 0; i < senha.length; i++) {
+          let char = senha[i];
+
+          if (char >= 'A' && char <= 'Z') {
+            criterios.maiuscula = true;
+          } else if (char >= 'a' && char <= 'z') {
+            criterios.minuscula = true;
+          } else if (char >= '0' && char <= '9') {
+            criterios.numero = true;
+          } else if ('!@#$%^&*()_+-=[]{}|;:,.<>?'.includes(char)) {
+            criterios.especial = true;
+          }
+        }
+
+        let atendidos = 0;
+        let mensagens = [];
+
+        if (criterios.tamanho) {
+          atendidos++;
+          mensagens.push('✅ Pelo menos 8 caracteres');
+        } else {
+          mensagens.push('❌ Precisa ter pelo menos 8 caracteres');
+        }
+
+        if (criterios.maiuscula) {
+          atendidos++;
+          mensagens.push('✅ Contém letra maiúscula');
+        } else {
+          mensagens.push('❌ Precisa ter pelo menos uma letra maiúscula');
+        }
+
+        if (criterios.minuscula) {
+          atendidos++;
+          mensagens.push('✅ Contém letra minúscula');
+        } else {
+          mensagens.push('❌ Precisa ter pelo menos uma letra minúscula');
+        }
+
+        if (criterios.numero) {
+          atendidos++;
+          mensagens.push('✅ Contém número');
+        } else {
+          mensagens.push('❌ Precisa ter pelo menos um número');
+        }
+
+        if (criterios.especial) {
+          atendidos++;
+          mensagens.push('✅ Contém caractere especial');
+        } else {
+          mensagens.push(
+            '❌ Precisa ter pelo menos um caractere especial (!@#$%^&*)'
+          );
+        }
+
+        let forca =
+          atendidos === 5
+            ? '🔒 FORTE'
+            : atendidos >= 3
+            ? '🔓 MÉDIA'
+            : '⚠️ FRACA';
+        let cor =
+          atendidos === 5 ? 'sucesso' : atendidos >= 3 ? 'info' : 'erro';
+
+        if (cor === 'sucesso') {
+          mostrarSucesso(
+            'resultado-ex5',
+            `🔐 <strong>Força da senha: ${forca}</strong><br>
+                     Critérios atendidos (${atendidos}/5):<br>
+                     ${mensagens.join('<br>')}`
+          );
+        } else if (cor === 'info') {
+          mostrarInfo(
+            'resultado-ex5',
+            `🔐 <strong>Força da senha: ${forca}</strong><br>
+                     Critérios atendidos (${atendidos}/5):<br>
+                     ${mensagens.join('<br>')}`
+          );
+        } else {
+          mostrarErro(
+            'resultado-ex5',
+            `🔐 <strong>Força da senha: ${forca}</strong><br>
+                     Critérios atendidos (${atendidos}/5):<br>
+                     ${mensagens.join('<br>')}`
+          );
+        }
+      }
+
+      function exercicio5() {
+        const senha = document.getElementById('senha').value;
+
+        if (senha === '') {
+          mostrarErro('resultado-ex5', 'Digite uma senha!');
+          return;
+        }
+
+        validarSenha(senha);
+      }
+
+      console.log('🎯 Exercícios Extras carregados!');
+      console.log(
+        '💡 Dica: Abra as seções "Dica da Lógica" para ver o código completo de cada exercício.'
+      );
+    </script>
+    <script src="exercicios-extras/exercicio-extra-01.js"></script>
+    <script src="exercicios-extras/exercicio-extra-02.js"></script>
+    <script src="exercicios-extras/exercicio-extra-03.js"></script>
+    <script src="exercicios-extras/exercicio-extra-04.js"></script>
+    <script src="exercicios-extras/exercicio-extra-05.js"></script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendendo Lógica de Programação</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .atividade {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .resultado {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+            min-height: 30px;
+        }
+        .sucesso {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .erro {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .lista-visual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .item-lista {
+            padding: 8px 12px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            border: 2px solid #dee2e6;
+        }
+        .item-destacado {
+            background-color: #fff3cd;
+            border-color: #ffeaa7;
+        }
+        .contador-visual {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Aprendendo Lógica de Programação com JavaScript</h1>
+    <p>Use as funções utilitárias para visualizar sua lógica funcionando!</p>
+    
+    <div style="text-align: center; margin: 20px 0;">
+        <button onclick="window.location.href='exercicios-extras.html'" style="background-color: #28a745; font-size: 16px; padding: 12px 24px;">🎮 Exercícios Extras</button>
+    </div>
+
+    <!-- Atividade 1: Variáveis e Condicionais -->
+    <div class="atividade">
+        <h2>📝 Atividade 1: Variáveis e Condicionais (if/else)</h2>
+        <p><strong>Objetivo:</strong> Criar um verificador de idade que mostra se a pessoa pode dirigir, votar ou beber.</p>
+        <p><strong>Instruções:</strong> Complete a função <code>verificarIdade()</code> usando if/else.</p>
+        
+        <label>Digite uma idade: </label>
+        <input type="number" id="idade" value="18">
+        <button onclick="atividade1()">Verificar Idade</button>
+        
+        <div id="resultado1" class="resultado"></div>
+        
+        <details>
+            <summary>💡 Dica da Lógica</summary>
+            <pre>
+function verificarIdade(idade) {
+    // Sua lógica aqui:
+    // Se idade >= 18: pode dirigir e votar
+    // Se idade >= 21: pode beber também
+    // Se idade < 18: ainda não pode dirigir
+    
+    if (idade >= 21) {
+        mostrarSucesso('resultado1', `Idade ${idade}: Pode dirigir, votar E beber! 🚗🗳️🍺`);
+    } else if (idade >= 18) {
+        mostrarInfo('resultado1', `Idade ${idade}: Pode dirigir e votar, mas não beber. 🚗🗳️`);
+    } else {
+        mostrarErro('resultado1', `Idade ${idade}: Ainda não pode dirigir. 👶`);
+    }
+}
+</pre>
+        </details>
+    </div>
+
+    <!-- Atividade 2: Loops (for) -->
+    <div class="atividade">
+        <h2>🔄 Atividade 2: Loops (for) - Tabuada Visual</h2>
+        <p><strong>Objetivo:</strong> Criar uma tabuada visual usando loop for.</p>
+        
+        <label>Tabuada do: </label>
+        <input type="number" id="numeroTabuada" value="5" min="1" max="10">
+        <button onclick="atividade2()">Gerar Tabuada</button>
+        
+        <div id="resultado2" class="resultado"></div>
+        
+        <details>
+            <summary>💡 Dica da Lógica</summary>
+            <pre>
+function gerarTabuada(numero) {
+    limparResultado('resultado2');
+    
+    // Sua lógica aqui:
+    for (let i = 1; i <= 10; i++) {
+        let resultado = numero * i;
+        adicionarItemLista('resultado2', `${numero} x ${i} = ${resultado}`);
+    }
+}
+</pre>
+        </details>
+    </div>
+
+    <!-- Atividade 3: Arrays e Loops -->
+    <div class="atividade">
+        <h2>📋 Atividade 3: Arrays e Loops - Lista de Compras</h2>
+        <p><strong>Objetivo:</strong> Manipular uma lista de compras, adicionar itens e destacar itens específicos.</p>
+        
+        <input type="text" id="novoItem" placeholder="Digite um item">
+        <button onclick="adicionarItem()">Adicionar Item</button>
+        <button onclick="destacarCaros()">Destacar Itens Caros</button>
+        <button onclick="atividade3()">Mostrar Lista Completa</button>
+        
+        <div id="resultado3" class="resultado"></div>
+        
+        <details>
+            <summary>💡 Dica da Lógica</summary>
+            <pre>
+let listaCompras = ['Arroz', 'Feijão', 'Carne', 'Leite', 'Pão'];
+let itensCaros = ['Carne', 'Salmão', 'Queijo'];
+
+function mostrarLista() {
+    limparResultado('resultado3');
+    
+    // Sua lógica aqui:
+    for (let i = 0; i < listaCompras.length; i++) {
+        let item = listaCompras[i];
+        let ehCaro = false;
+        
+        // Verificar se o item é caro
+        for (let j = 0; j < itensCaros.length; j++) {
+            if (item === itensCaros[j]) {
+                ehCaro = true;
+                break;
+            }
+        }
+        
+        adicionarItemLista('resultado3', item, ehCaro);
+    }
+}
+</pre>
+        </details>
+    </div>
+
+    <!-- Atividade 4: Funções e Parâmetros -->
+    <div class="atividade">
+        <h2>🧮 Atividade 4: Funções - Calculadora Visual</h2>
+        <p><strong>Objetivo:</strong> Criar funções para operações matemáticas básicas.</p>
+        
+        <input type="number" id="num1" value="10" placeholder="Primeiro número">
+        <select id="operacao">
+            <option value="+">Soma (+)</option>
+            <option value="-">Subtração (-)</option>
+            <option value="*">Multiplicação (×)</option>
+            <option value="/">Divisão (÷)</option>
+        </select>
+        <input type="number" id="num2" value="5" placeholder="Segundo número">
+        <button onclick="atividade4()">Calcular</button>
+        
+        <div id="resultado4" class="resultado"></div>
+        
+        <details>
+            <summary>💡 Dica da Lógica</summary>
+            <pre>
+function somar(a, b) {
+    return a + b;
+}
+
+function subtrair(a, b) {
+    return a - b;
+}
+
+function multiplicar(a, b) {
+    return a * b;
+}
+
+function dividir(a, b) {
+    if (b === 0) {
+        return 'Erro: Divisão por zero!';
+    }
+    return a / b;
+}
+
+function calcular(num1, operacao, num2) {
+    let resultado;
+    
+    // Sua lógica aqui:
+    if (operacao === '+') {
+        resultado = somar(num1, num2);
+    } else if (operacao === '-') {
+        resultado = subtrair(num1, num2);
+    } else if (operacao === '*') {
+        resultado = multiplicar(num1, num2);
+    } else if (operacao === '/') {
+        resultado = dividir(num1, num2);
+    }
+    
+    mostrarSucesso('resultado4', `${num1} ${operacao} ${num2} = ${resultado}`);
+}
+</pre>
+        </details>
+    </div>
+
+    <!-- Atividade 5: Projeto Final -->
+    <div class="atividade">
+        <h2>🎮 Atividade 5: Projeto Final - Jogo de Adivinhação</h2>
+        <p><strong>Objetivo:</strong> Combinar todos os conceitos em um jogo interativo.</p>
+        
+        <button onclick="iniciarJogo()">Iniciar Novo Jogo</button>
+        <input type="number" id="palpite" placeholder="Seu palpite (1-100)" min="1" max="100">
+        <button onclick="verificarPalpite()">Verificar Palpite</button>
+        
+        <div id="resultado5" class="resultado"></div>
+        <div id="contador5" class="contador-visual">Tentativas: 0</div>
+        
+        <details>
+            <summary>💡 Dica da Lógica</summary>
+            <pre>
+let numeroSecreto = 0;
+let tentativas = 0;
+let jogoAtivo = false;
+
+function iniciarJogo() {
+    // Sua lógica aqui:
+    numeroSecreto = Math.floor(Math.random() * 100) + 1;
+    tentativas = 0;
+    jogoAtivo = true;
+    
+    mostrarInfo('resultado5', 'Jogo iniciado! Tente adivinhar o número entre 1 e 100.');
+    atualizarContador('contador5', tentativas);
+}
+
+function verificarPalpite() {
+    if (!jogoAtivo) {
+        mostrarErro('resultado5', 'Inicie um novo jogo primeiro!');
+        return;
+    }
+    
+    let palpite = parseInt(document.getElementById('palpite').value);
+    tentativas++;
+    
+    // Sua lógica aqui:
+    if (palpite === numeroSecreto) {
+        mostrarSucesso('resultado5', `🎉 Parabéns! Você acertou em ${tentativas} tentativas!`);
+        jogoAtivo = false;
+    } else if (palpite < numeroSecreto) {
+        mostrarInfo('resultado5', `📈 Muito baixo! Tente um número maior.`);
+    } else {
+        mostrarInfo('resultado5', `📉 Muito alto! Tente um número menor.`);
+    }
+    
+    atualizarContador('contador5', tentativas);
+    document.getElementById('palpite').value = '';
+}
+</pre>
+        </details>
+    </div>
+
+    <script src="atividades.js"></script>
+</body>
+</html>
